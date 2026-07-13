@@ -7,3 +7,6 @@ __pycache__/
 Cours_Complet_Vision_par_Ordinateur*
 projet_interactive_assistant/
 mini_projet_unet_segmentation_pets/
+
+# Fichiers volumineux à ne pas pousser
+tp2 part 2/data/cifar-10-python.tar.gz
