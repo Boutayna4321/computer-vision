@@ -1,0 +1,13 @@
+*.pyc
+__pycache__/
+*.pt
+*.pth
+
+# Datasets bruts (trop volumineux pour Git)
+mini_projet_unet_segmentation_pets/data/
+tp2 part 2/data/
+tp2/data/
+
+# Images de dataset uniquement
+mini_projet_unet_segmentation_pets/data/oxford-iiit-pet/images/
+tp2 part 2/Exercice_2_TransferLearning_CatsDogs/data/oxford-iiit-pet/images/
