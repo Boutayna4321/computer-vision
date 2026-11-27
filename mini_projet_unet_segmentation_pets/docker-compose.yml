@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  unet-segmentation:
+    build: .
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./resultats:/app/resultats
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

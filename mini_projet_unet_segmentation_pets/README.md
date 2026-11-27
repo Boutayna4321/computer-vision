@@ -1,64 +1,163 @@
-# Mini-Projet : Segmentation d'images avec U-Net
+# U-Net Pet Segmentation
 
-**Sujet :** Segmentation sémantique binaire d'animaux domestiques (chats & chiens)
-**Dataset :** [Oxford-IIIT Pet](https://www.robots.ox.ac.uk/~vgg/data/pets/) (masques de segmentation fournis)
-**Modèle :** U-Net (architecture encodeur-décodeur avec connexions de saut)
-**Perte :** `CrossEntropyLoss` + `Dice Loss` (combinaison 50/50)
-**Métrique :** IoU (Intersection over Union)
+> Semantic segmentation of cats and dogs using U-Net, trained on the Oxford-IIIT Pet dataset. Mean IoU 0.74 on the test set, trained on CPU.
 
-## Pourquoi ce sujet ?
-Plutôt que des formes géométriques synthétiques, ce projet segmente de **vraies photos**
-: le réseau apprend à isoler la silhouette d'un animal sur n'importe quel fond. Le résultat
-est visuel, immédiatement compréhensible, et parfait pour illustrer la segmentation en
-vision par ordinateur.
+---
 
-## Structure
+## What is this project?
+
+This project implements **semantic image segmentation** using the **U-Net architecture**. Instead of just classifying an image as "cat" or "dog", the model outputs a **pixel-level mask** that isolates the silhouette of the animal from the background.
+
+The result is visual and immediately understandable — perfect for demonstrating computer vision skills.
+
+---
+
+## Tech Stack
+
+- **Framework**: PyTorch 2.0+
+- **Model**: U-Net (encoder-decoder with skip connections)
+- **Dataset**: Oxford-IIIT Pet (~7,000 real photos with segmentation masks)
+- **Loss**: CrossEntropy + Dice Loss (50/50 combination)
+- **Metric**: IoU (Intersection over Union)
+- **Demo**: Gradio (interactive web interface)
+- **Containerization**: Docker, Docker Compose
+
+---
+
+## Model Architecture
+
+U-Net has a "U" shape with two parts connected by "skip connections":
+
+```
+IMAGE (3, 96, 96)
+   │  enc1 (32)
+   ▼  pool
+   │  enc2 (64)
+   ▼  pool
+   │  enc3 (128)
+   ▼  pool
+   │  enc4 (256)            ← "the brain": understands global shape
+   │  upsample ──────────┐
+   ▼  dec1 (128) ◄────────┤  (skip: fine details are reinjected)
+   ▼  dec2 (64)  ◄────────┤
+   ▼  dec3 (32)  ◄────────┘
+   ▼  conv 1×1
+MASK (2 classes: background / animal)
+```
+
+- **Encoder (left, shrinking)**: Extracts increasingly abstract features (edges → textures → global shape)
+- **Decoder (right, expanding)**: Reconstructs the mask at original resolution
+- **Skip connections**: Fine details from the encoder are copied to the decoder → the final contour stays **precise**
+
+---
+
+## Results
+
+| Metric | Value |
+|--------|-------|
+| Validation IoU (last epoch) | **0.756** |
+| Test IoU (mean over animal and background) | **0.740** |
+| Epochs | 12 |
+| Dataset size | 1,200 images |
+| Resolution | 96×96 |
+| Device | CPU |
+| Parameters | ~1.9M |
+
+---
+
+## Project Structure
+
 ```
 mini_projet_unet_segmentation_pets/
-├── unet_pet_segmentation.py   # Entrainement complet (telechargement, train, eval)
-├── inference.py               # Inférence + visuels (overlay, animal isole)
-├── demo.py                    # Démo interactive web (Gradio) : depose une photo -> masque
-├── EXPLICATION.md             # Explication complete du concept (pour l'oral)
-├── resultats/
-│   ├── unet_model.pth         # Poids du modele entraine
-│   ├── unet_training_curves.png
-│   ├── unet_predictions.png   # Original | Overlay | Animal isole | Masque reel
-│   └── examples/              # Photos d'exemple pour la demo
-└── README.md
-```
-
-## Lancer le projet
-```bash
-pip install torch torchvision opencv-python scikit-learn numpy matplotlib gradio
-python unet_pet_segmentation.py     # entrainement (dataset telecharge automatiquement ~800 Mo)
-python inference.py                 # regenere le visuel wow (resultats/unet_predictions.png)
-python demo.py                      # DEMO INTERACTIVE -> http://127.0.0.1:7860
-```
-
-## Démo « waouh » (presentation / LinkedIn)
-Lance `python demo.py`, ouvre le lien, dépose une photo (ou utilise la webcam) :
-le modele affiche instantanement le **masque rose** et l'**animal isole sur fond blanc**.
-Parfait pour une video LinkedIn ou un live en soutenance.
-
-## Résultats
-- IoU de validation final : **0.7307**
-- IoU de test final : **0.7370**
-- 12 epochs, 1200 images (Oxford-IIIT Pet), résolution 96x96, sur CPU.
-- Exemples de prédictions dans `resultats/unet_predictions.png`.
-
-## Aperçu du modèle U-Net
-```
-Entrée (3, 96, 96)
-  enc1 (32) -> pool -> enc2 (64) -> pool -> enc3 (128) -> pool -> enc4 (256)
-                                                         ↓ (upsample + skip)
-  dec1 (128) <- dec2 (64) <- dec3 (32) -> conv 1x1 -> Sortie (2 classes)
+├── src/
+│   ├── unet.py              # U-Net model definition
+│   ├── train.py             # Training script (with data augmentation)
+│   ├── inference.py         # Inference on custom images
+│   └── demo.py              # Gradio interactive demo
+├── data/                    # Dataset cache (Oxford-IIIT Pet)
+├── resultats/               # Generated images & model weights
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
+├── .dockerignore
+├── README.md
+└── EXPLICATION.md           # Oral presentation notes
 ```
 
 ---
-### 🔗 LinkedIn post (à adapter)
-> 🐶🐱 Mini-projet de Vision par Ordinateur — Segmentation avec U-Net !
-> J'ai entraîné un réseau U-Net (encodeur/décodeur + connexions de saut) pour isoler
-> automatiquement la silhouette d'un chat ou d'un chien sur photo réelle, à partir du
-> dataset Oxford-IIIT Pet. Combinaison CrossEntropy + Dice Loss, évaluée par l'IoU.
-> Résultat : IoU de ~0.74 sur des images jamais vues, entraîné en quelques epochs… sur CPU ! 🚀
-> #ComputerVision #DeepLearning #PyTorch #Segmentation #IA #MachineLearning
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.11+
+- (Optional) Docker & Docker Compose
+
+### Local Setup
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Train the model (downloads dataset automatically, ~800 MB)
+python -m src.train
+
+# Generate prediction visualizations
+python -m src.inference
+
+# Run interactive demo (opens http://127.0.0.1:7860)
+python -m src.demo
+
+```
+
+### Docker Setup
+
+```bash
+# Build and run the Gradio demo
+docker compose up --build
+
+# Open http://localhost:7860
+```
+
+The demo allows you to:
+- Upload any photo of a cat or dog
+- See the **pink overlay mask** in real-time
+- See the **isolated animal on white background**
+- Use your webcam for live segmentation
+
+---
+
+## Key Technical Decisions
+
+### 1. Loss Function: CrossEntropy + Dice Loss
+- **CrossEntropy**: Compares each pixel to the ground truth
+- **Dice Loss**: Measures the overlap between predicted and true masks (better for imbalanced classes where the animal occupies few pixels)
+- **Combination (50/50)**: Leverages the strengths of both
+
+### 2. Data Augmentation
+- Random horizontal flip
+- Random rotation (±15°)
+- Helps the model generalize to different poses and orientations
+
+### 3. Resolution Trade-off
+- 96×96 resolution keeps training fast on CPU (about 12 min for 12 epochs on an 8-core laptop)
+- Inference runs at the same 96×96 size: predicting at a larger size than the training size gave noticeably worse masks
+
+---
+
+## What I Learned
+
+1. **Skip connections are crucial**: Without them, the decoder would lose fine spatial details
+2. **Dice Loss solves class imbalance**: The animal often occupies <20% of pixels, and Dice Loss handles this better than pure CrossEntropy
+3. **Gradio is perfect for demos**: Minimal code, maximum visual impact for LinkedIn/presentations
+
+---
+
+## Next Steps
+
+- [ ] Try U-Net++ or Attention U-Net for better results
+- [ ] Add Test Time Augmentation (TTA) for higher IoU
+- [ ] Deploy on Hugging Face Spaces for a permanent public demo
+- [ ] Train on higher resolution (256×256) with a GPU
+- [ ] Add Grad-CAM to visualize what the model "looks at"
+

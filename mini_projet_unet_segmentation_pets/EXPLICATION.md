@@ -54,12 +54,12 @@ MASQUE (2 classes : fond / animal)
 
 ## 5. Résultats (notre entraînement)
 - 12 epochs, CPU.
-- **IoU validation ≈ 0.73**, **IoU test ≈ 0.74** → sur des photos jamais vues, le modèle
+- **IoU validation ≈ 0.76**, **IoU test ≈ 0.74** → sur des photos jamais vues, le modèle
   isole correctement ~74 % de la zone de l'animal. Visuellement : le contour « colle ».
 - `resultats/unet_predictions.png` : Original | Overlay rose | Animal isolé | Masque réel.
 
 ## 6. La démo « waouh »
-- `python demo.py` → interface web : on dépose n'importe quelle photo (ou webcam),
+- `python -m src.demo` → interface web : on dépose n'importe quelle photo (ou webcam),
   le modèle affiche **instantanément** le masque rose et l'animal découpé sur fond blanc.
 - Message clé : « un réseau entraîné sur CPU, à partir de vraies photos, arrive à
   reconnaître et découper la silhouette d'un animal qu'il n'a jamais vu. »
