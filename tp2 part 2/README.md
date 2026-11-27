@@ -1,7 +1,7 @@
 # TP 2 - Réseaux de neurones convolutifs (Partie 2)
 
 ## Structure du projet
-- `Exercice_1_VGG_CIFAR10/` - Implémentation VGG-like sur CIFAR-10 (TensorFlow/Keras)
+- `Exercice_1_VGG_CIFAR10/` - Implémentation VGG-like sur CIFAR-10 (PyTorch)
 - `Exercice_2_TransferLearning_CatsDogs/` - Transfer learning classification chat/chien
 
 ## Exercice 1 : Modèle VGG-like sur CIFAR-10
@@ -35,8 +35,8 @@ python transfer_learning_catsdogs.py
 ```
 
 ## Dépendances
-- tensorflow
-- tensorflow-datasets
+- torch
+- torchvision
 - scikit-learn
 - matplotlib
 - numpy

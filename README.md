@@ -12,7 +12,7 @@ The repository follows the course from classical image processing to deep learni
 |---|---|---|
 | [`tp1/vision_project`](tp1/vision_project) | Preprocessing, edges (Canny), histograms, ORB keypoints, Fourier transform, Gabor filters, binary classification with k-NN, SVM and softmax | OpenCV, NumPy, scikit-learn |
 | [`tp2`](tp2) | CNN classification on MNIST and Fashion-MNIST | PyTorch |
-| [`tp2 part 2`](tp2%20part%202) | VGG-like CNN on CIFAR-10; transfer learning on cats vs dogs (VGG16, MobileNetV2, ResNet50, EfficientNetB0) | TensorFlow / Keras |
+| [`tp2 part 2`](tp2%20part%202) | VGG-like CNN on CIFAR-10; transfer learning on cats vs dogs (VGG16, MobileNetV2, ResNet50, EfficientNetB0) | PyTorch |
 | [`mini_projet_unet_segmentation`](mini_projet_unet_segmentation) | U-Net on a synthetic shapes dataset (multi-class segmentation) | PyTorch |
 | [`mini_projet_unet_segmentation_pets`](mini_projet_unet_segmentation_pets) | U-Net segmentation of cats and dogs on Oxford-IIIT Pet, with a Gradio demo and Docker | PyTorch, Gradio, Docker |
 
@@ -21,7 +21,7 @@ Each folder has its own README with the exercise, how to run it and the results.
 ## Highlights
 
 - **Segmentation (U-Net, Oxford-IIIT Pet):** encoder-decoder with skip connections, CrossEntropy + Dice loss, trained on CPU. See [its README](mini_projet_unet_segmentation_pets/README.md) for metrics and the demo.
-- **Transfer learning:** four pretrained backbones compared on the same task, with accuracy and ROC curves in `tp2 part 2/Exercice_2_TransferLearning_CatsDogs/resultats`.
+- **Transfer learning:** four ImageNet backbones, frozen, with a new classification head trained on cats vs dogs from Oxford-IIIT Pet.
 - **Classical vs learned features:** TP1 builds features by hand (edges, ORB, Fourier, Gabor); TP2 lets the CNN learn them.
 
 ## Author
